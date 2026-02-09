@@ -1,0 +1,90 @@
+{
+  "agent_name": "Tool Discovery Agent",
+  "agent_id": "698a4f1bf9142485597e0b64",
+  "agent_purpose": "Searches tool registry and documentation to help users find tools",
+  "description": "Returns tool discovery results with summary, match metadata, and an array of tool items each containing name, category, owner, description, status, usage guide, related tools, and access requirements.",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "summary": "string",
+      "data": {
+        "query": "string",
+        "match_count": "number",
+        "primary_recommendation": "string"
+      },
+      "items": [
+        {
+          "tool_name": "string",
+          "category": "string",
+          "owner": "string",
+          "description": "string",
+          "status": "string",
+          "usage_guide": "string",
+          "related_tools": "string",
+          "access_requirements": "string"
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "summary": "Sample discovery response for a user query. This is an example showing structured information about an internal tool.",
+      "data": {
+        "query": "sample query",
+        "match_count": 1,
+        "primary_recommendation": "Data Insights Dashboard"
+      },
+      "items": [
+        {
+          "tool_name": "Data Insights Dashboard",
+          "category": "Analytics & Reporting",
+          "owner": "Business Intelligence Team",
+          "description": "A platform for visualizing and exploring organizational data through interactive dashboards and reports.",
+          "status": "active",
+          "usage_guide": "To use the Data Insights Dashboard, log in using your company credentials at https://dashboard.company.com. Select your desired dataset from the navigation bar and use the filters to customize your reports. Download or share dashboards as needed.",
+          "related_tools": "Report Builder, Metrics Explorer",
+          "access_requirements": "Active company account with Data Insights access permission. Contact the Business Intelligence Team for access requests."
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "Tool Discovery Agent",
+      "timestamp": "2024-06-08T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-09T21:25:56.509348",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "summary": "Sample discovery response for a user query. This is an example showing structured information about an internal tool.",
+      "data": {
+        "query": "sample query",
+        "match_count": 1,
+        "primary_recommendation": "Data Insights Dashboard"
+      },
+      "items": [
+        {
+          "tool_name": "Data Insights Dashboard",
+          "category": "Analytics & Reporting",
+          "owner": "Business Intelligence Team",
+          "description": "A platform for visualizing and exploring organizational data through interactive dashboards and reports.",
+          "status": "active",
+          "usage_guide": "To use the Data Insights Dashboard, log in using your company credentials at https://dashboard.company.com. Select your desired dataset from the navigation bar and use the filters to customize your reports. Download or share dashboards as needed.",
+          "related_tools": "Report Builder, Metrics Explorer",
+          "access_requirements": "Active company account with Data Insights access permission. Contact the Business Intelligence Team for access requests."
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "Tool Discovery Agent",
+      "timestamp": "2024-06-08T12:00:00Z"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "agent_name": "Tooling Ecosystem Manager",
+  "agent_id": "698a4f9437781141a9df0faf",
+  "agent_purpose": "Coordinates sub-agents to provide unified tool discovery, usage insights, and release testing recommendations",
+  "description": "Returns coordinated results from sub-agents with summary, coordination metadata (query type, agents consulted, cross-cutting insights, next steps), and an array of findings each containing source agent name, finding summary, priority, and details.",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "summary": "string",
+      "data": {
+        "query_type": "string",
+        "agents_consulted": "string",
+        "cross_cutting_insights": "string",
+        "next_steps": "string"
+      },
+      "items": [
+        {
+          "source_agent": "string",
+          "finding": "string",
+          "priority": "string",
+          "details": "string"
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "summary": "Sample response demonstrating unified, structured output from all three internal tooling sub-agents: Tool Discovery, Usage Analytics, and Release Testing.",
+      "data": {
+        "query_type": "mixed",
+        "agents_consulted": "Tool Discovery Agent, Usage Analytics Agent, Release Testing Agent",
+        "cross_cutting_insights": "Integrating discovery, usage, and testing data provides a 360-degree view, reducing tribal knowledge dependencies and streamlining onboarding for new team members.",
+        "next_steps": "Review the artifacts linked below for documentation, monitor key usage metrics, and ensure release plans align with best-practice testing strategies. Schedule a knowledge-sharing session if team adoption or coverage gaps are identified."
+      },
+      "items": [
+        {
+          "source_agent": "Tool Discovery Agent",
+          "finding": "Tool Documentation Located",
+          "priority": "high",
+          "details": "Discovered 'Sample Tool X'. Documentation includes setup, configuration, and typical usage patterns. Direct links provided for onboarding new engineers."
+        },
+        {
+          "source_agent": "Usage Analytics Agent",
+          "finding": "Usage Metrics & Ownership Data",
+          "priority": "medium",
+          "details": "Sample Tool X is actively used by four teams, with peak utilization during sprint planning. Ownership: DevOps Team Alpha; secondary maintainers available in the documentation."
+        },
+        {
+          "source_agent": "Release Testing Agent",
+          "finding": "Release Test Plan Available",
+          "priority": "high",
+          "details": "A standard release test plan is provided: smoke tests, regression suite execution, and rollback validation steps. Coverage and automation suggestions included."
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "Tooling Ecosystem Manager",
+      "timestamp": "2024-06-11T14:30:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-09T21:26:44.322600",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "summary": "Sample response demonstrating unified, structured output from all three internal tooling sub-agents: Tool Discovery, Usage Analytics, and Release Testing.",
+      "data": {
+        "query_type": "mixed",
+        "agents_consulted": "Tool Discovery Agent, Usage Analytics Agent, Release Testing Agent",
+        "cross_cutting_insights": "Integrating discovery, usage, and testing data provides a 360-degree view, reducing tribal knowledge dependencies and streamlining onboarding for new team members.",
+        "next_steps": "Review the artifacts linked below for documentation, monitor key usage metrics, and ensure release plans align with best-practice testing strategies. Schedule a knowledge-sharing session if team adoption or coverage gaps are identified."
+      },
+      "items": [
+        {
+          "source_agent": "Tool Discovery Agent",
+          "finding": "Tool Documentation Located",
+          "priority": "high",
+          "details": "Discovered 'Sample Tool X'. Documentation includes setup, configuration, and typical usage patterns. Direct links provided for onboarding new engineers."
+        },
+        {
+          "source_agent": "Usage Analytics Agent",
+          "finding": "Usage Metrics & Ownership Data",
+          "priority": "medium",
+          "details": "Sample Tool X is actively used by four teams, with peak utilization during sprint planning. Ownership: DevOps Team Alpha; secondary maintainers available in the documentation."
+        },
+        {
+          "source_agent": "Release Testing Agent",
+          "finding": "Release Test Plan Available",
+          "priority": "high",
+          "details": "A standard release test plan is provided: smoke tests, regression suite execution, and rollback validation steps. Coverage and automation suggestions included."
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "Tooling Ecosystem Manager",
+      "timestamp": "2024-06-11T14:30:00Z"
+    }
+  }
+}

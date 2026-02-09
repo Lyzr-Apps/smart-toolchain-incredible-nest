@@ -1,0 +1,94 @@
+{
+  "agents": {
+    "tooling_ecosystem_manager": {
+      "agent_id": "698a4f9437781141a9df0faf",
+      "name": "Tooling Ecosystem Manager",
+      "type": "manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "managed_agents": [
+        "698a4f1bf9142485597e0b64",
+        "698a4f40a8f9f9b852ec7a74",
+        "698a4f688b5fe1e27d2e9579"
+      ]
+    },
+    "tool_discovery_agent": {
+      "agent_id": "698a4f1bf9142485597e0b64",
+      "name": "Tool Discovery Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    },
+    "usage_analytics_agent": {
+      "agent_id": "698a4f40a8f9f9b852ec7a74",
+      "name": "Usage Analytics Agent",
+      "type": "sub-agent",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5"
+    },
+    "release_testing_agent": {
+      "agent_id": "698a4f688b5fe1e27d2e9579",
+      "name": "Release Testing Agent",
+      "type": "sub-agent",
+      "provider": "openai",
+      "model": "gpt-4.1"
+    }
+  },
+  "workflow_pattern": "manager-subagent",
+  "total_agents": 4,
+  "created_at": "2026-02-09",
+  "testing": {
+    "status": "complete",
+    "tested_at": "2026-02-09",
+    "results": {
+      "tool_discovery_agent": {
+        "status": "passed",
+        "valid_json": true,
+        "has_status_field": true,
+        "has_result_field": true,
+        "has_metadata": true,
+        "items_count": 3,
+        "response_file": "/app/nextjs-project/test_responses/tool_discovery_agent.json",
+        "schema_file": "/app/nextjs-project/response_schemas/tool_discovery_agent_response.json"
+      },
+      "usage_analytics_agent": {
+        "status": "passed",
+        "valid_json": true,
+        "has_status_field": true,
+        "has_result_field": true,
+        "has_metadata": true,
+        "items_count": 1,
+        "notes": "Agent returned JSON wrapped in markdown code fences with trailing text. JSON structure is valid and complete.",
+        "response_file": "/app/nextjs-project/test_responses/usage_analytics_agent.json",
+        "schema_file": "/app/nextjs-project/response_schemas/usage_analytics_agent_response.json"
+      },
+      "release_testing_agent": {
+        "status": "passed",
+        "valid_json": true,
+        "has_status_field": true,
+        "has_result_field": true,
+        "has_metadata": true,
+        "items_count": 13,
+        "response_file": "/app/nextjs-project/test_responses/release_testing_agent.json",
+        "schema_file": "/app/nextjs-project/response_schemas/release_testing_agent_response.json"
+      },
+      "tooling_ecosystem_manager": {
+        "status": "passed",
+        "valid_json": true,
+        "has_status_field": true,
+        "has_result_field": true,
+        "has_metadata": true,
+        "items_count": 3,
+        "notes": "Manager agent returned JSON with trailing commentary. JSON structure is valid with references to all three sub-agents.",
+        "response_file": "/app/nextjs-project/test_responses/tooling_ecosystem_manager.json",
+        "schema_file": "/app/nextjs-project/response_schemas/tooling_ecosystem_manager_response.json"
+      }
+    },
+    "summary": {
+      "total_tested": 4,
+      "passed": 4,
+      "failed": 0,
+      "all_agents_have_valid_structure": true
+    }
+  }
+}

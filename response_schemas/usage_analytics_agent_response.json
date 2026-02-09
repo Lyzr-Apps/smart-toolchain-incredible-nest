@@ -1,0 +1,154 @@
+{
+  "agent_name": "Usage Analytics Agent",
+  "agent_id": "698a4f40a8f9f9b852ec7a74",
+  "agent_purpose": "Analyzes tool ownership, usage patterns, and operational visibility",
+  "description": "Returns usage analytics results with summary, analysis metadata (type, time period, findings, risks), and an array of tool items each containing tool name, owner team, usage count, trend, utilization level, and recommendation.",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "summary": "string",
+      "data": {
+        "analysis_type": "string",
+        "time_period": "string",
+        "total_tools_analyzed": "number",
+        "key_finding": "string",
+        "risk_flags": "string"
+      },
+      "items": [
+        {
+          "tool_name": "string",
+          "owner_team": "string",
+          "usage_count": "string",
+          "trend": "string",
+          "utilization_level": "string",
+          "recommendation": "string"
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "summary": "Sample analytics report showing usage patterns across 15 internal tools over the past 30 days. Analysis reveals 3 high-performing tools, 2 underutilized tools recommended for deprecation review, and 1 tool with ownership risk requiring attention.",
+      "data": {
+        "analysis_type": "Comprehensive usage and ownership analysis",
+        "time_period": "Last 30 days (2024-12-01 to 2024-12-30)",
+        "total_tools_analyzed": 15,
+        "key_finding": "API Gateway shows 340% usage growth and has become critical infrastructure, but lacks backup owner designation",
+        "risk_flags": "3 tools have single-owner risk; 2 tools showing declining usage for 3+ consecutive months"
+      },
+      "items": [
+        {
+          "tool_name": "API Gateway",
+          "owner_team": "Platform Engineering",
+          "usage_count": "2,847 requests/day (avg)",
+          "trend": "growing (+340% MoM)",
+          "utilization_level": "high",
+          "recommendation": "Assign backup owner immediately; consider dedicated on-call rotation"
+        },
+        {
+          "tool_name": "Legacy Config Manager",
+          "owner_team": "DevOps",
+          "usage_count": "12 requests/day (avg)",
+          "trend": "declining (-67% MoM)",
+          "utilization_level": "low",
+          "recommendation": "Candidate for deprecation; migrate remaining users to Modern Config Service"
+        },
+        {
+          "tool_name": "CI/CD Pipeline Orchestrator",
+          "owner_team": "Release Engineering",
+          "usage_count": "1,523 builds/day (avg)",
+          "trend": "stable (+2% MoM)",
+          "utilization_level": "high",
+          "recommendation": "Maintain current investment; strong adoption across all teams"
+        },
+        {
+          "tool_name": "Internal Docs Search",
+          "owner_team": "Developer Experience",
+          "usage_count": "856 searches/day (avg)",
+          "trend": "growing (+45% MoM)",
+          "utilization_level": "medium",
+          "recommendation": "Increase maintenance resources; usage growth indicates strong product-market fit"
+        },
+        {
+          "tool_name": "Old Monitoring Dashboard",
+          "owner_team": "None (orphaned)",
+          "usage_count": "3 views/day (avg)",
+          "trend": "declining (-89% MoM)",
+          "utilization_level": "low",
+          "recommendation": "Immediate deprecation recommended; no active owner and minimal usage"
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "Usage Analytics Agent",
+      "timestamp": "2024-12-30T10:15:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-09T21:26:09.523910",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "summary": "Sample analytics report showing usage patterns across 15 internal tools over the past 30 days. Analysis reveals 3 high-performing tools, 2 underutilized tools recommended for deprecation review, and 1 tool with ownership risk requiring attention.",
+      "data": {
+        "analysis_type": "Comprehensive usage and ownership analysis",
+        "time_period": "Last 30 days (2024-12-01 to 2024-12-30)",
+        "total_tools_analyzed": 15,
+        "key_finding": "API Gateway shows 340% usage growth and has become critical infrastructure, but lacks backup owner designation",
+        "risk_flags": "3 tools have single-owner risk; 2 tools showing declining usage for 3+ consecutive months"
+      },
+      "items": [
+        {
+          "tool_name": "API Gateway",
+          "owner_team": "Platform Engineering",
+          "usage_count": "2,847 requests/day (avg)",
+          "trend": "growing (+340% MoM)",
+          "utilization_level": "high",
+          "recommendation": "Assign backup owner immediately; consider dedicated on-call rotation"
+        },
+        {
+          "tool_name": "Legacy Config Manager",
+          "owner_team": "DevOps",
+          "usage_count": "12 requests/day (avg)",
+          "trend": "declining (-67% MoM)",
+          "utilization_level": "low",
+          "recommendation": "Candidate for deprecation; migrate remaining users to Modern Config Service"
+        },
+        {
+          "tool_name": "CI/CD Pipeline Orchestrator",
+          "owner_team": "Release Engineering",
+          "usage_count": "1,523 builds/day (avg)",
+          "trend": "stable (+2% MoM)",
+          "utilization_level": "high",
+          "recommendation": "Maintain current investment; strong adoption across all teams"
+        },
+        {
+          "tool_name": "Internal Docs Search",
+          "owner_team": "Developer Experience",
+          "usage_count": "856 searches/day (avg)",
+          "trend": "growing (+45% MoM)",
+          "utilization_level": "medium",
+          "recommendation": "Increase maintenance resources; usage growth indicates strong product-market fit"
+        },
+        {
+          "tool_name": "Old Monitoring Dashboard",
+          "owner_team": "None (orphaned)",
+          "usage_count": "3 views/day (avg)",
+          "trend": "declining (-89% MoM)",
+          "utilization_level": "low",
+          "recommendation": "Immediate deprecation recommended; no active owner and minimal usage"
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "Usage Analytics Agent",
+      "timestamp": "2024-12-30T10:15:00Z"
+    }
+  }
+}

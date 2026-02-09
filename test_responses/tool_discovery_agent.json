@@ -1,0 +1,70 @@
+{
+  "agent_name": "Tool Discovery Agent",
+  "agent_id": "698a4f1bf9142485597e0b64",
+  "test_input": "What tools do we have for API testing and monitoring?",
+  "response": {
+    "status": "success",
+    "result": {
+      "summary": "Several tools are available for API testing and monitoring, including automated test suites, real-time monitors, and integration verifiers. Here are the top recommended tools with guidance on usage and access.",
+      "data": {
+        "query": "API testing and monitoring",
+        "match_count": 3,
+        "primary_recommendation": "APITestPro"
+      },
+      "items": [
+        {
+          "tool_name": "APITestPro",
+          "category": "API Testing",
+          "owner": "QA Automation Team",
+          "description": "APITestPro enables automated API endpoint testing, supporting REST, GraphQL, and SOAP APIs. Features include scripting, assertions, and scheduled test runs.",
+          "status": "active",
+          "usage_guide": "1. Log in with your SSO account. 2. Create a 'New Project' and define your API endpoints. 3. Use the request builder to configure tests. 4. Set up scripts/assertions and schedule automated runs. 5. View results in the dashboard or export reports.",
+          "related_tools": "APIWatcher, Postman Enterprise, APIMon",
+          "access_requirements": "Requires company SSO access; project-level permissions granted by QA Automation Team."
+        },
+        {
+          "tool_name": "APIWatcher",
+          "category": "API Monitoring",
+          "owner": "Platform Reliability Team",
+          "description": "APIWatcher provides real-time monitoring for uptime, health checks, and API performance metrics, with alert integrations (Slack, email).",
+          "status": "active",
+          "usage_guide": "1. Request monitor setup via the Platform Reliability Team portal. 2. Specify the endpoint, test interval, and desired alert channels. 3. Use the dashboard to track API health and historical uptimes.",
+          "related_tools": "APITestPro, APIMon",
+          "access_requirements": "Submit access request ticket; auto-provisioned for production endpoints."
+        },
+        {
+          "tool_name": "APIMon",
+          "category": "API Monitoring & Testing",
+          "owner": "Infra Tools Team",
+          "description": "APIMon combines basic API test scenarios with continuous endpoint monitoring and reporting, suitable for smoke tests and SLA tracking.",
+          "status": "active",
+          "usage_guide": "1. Log in with your org credentials. 2. Register an API endpoint. 3. Define lightweight tests directly in the interface or via configuration file. 4. Enable monitoring and set notification preferences.",
+          "related_tools": "APITestPro, APIWatcher, Postman Enterprise",
+          "access_requirements": "Org credentials; team leads can grant additional monitoring scopes."
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "Tool Discovery Agent",
+      "timestamp": "2024-06-12T10:24:03Z"
+    }
+  },
+  "field_types": {
+    "result.summary": "string",
+    "result.data": "object",
+    "result.data.query": "string",
+    "result.data.match_count": "number",
+    "result.data.primary_recommendation": "string",
+    "result.items": "array",
+    "result.items[].tool_name": "string",
+    "result.items[].category": "string",
+    "result.items[].owner": "string",
+    "result.items[].description": "string",
+    "result.items[].status": "string",
+    "result.items[].usage_guide": "string",
+    "result.items[].related_tools": "string",
+    "result.items[].access_requirements": "string"
+  },
+  "status": "passed",
+  "timestamp": "2026-02-09T00:00:00Z"
+}

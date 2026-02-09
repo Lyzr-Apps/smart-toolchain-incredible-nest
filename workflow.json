@@ -1,0 +1,76 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Query",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Tooling Ecosystem Manager",
+        "nodeCategory": "agent",
+        "agent_id": "698a4f9437781141a9df0faf"
+      },
+      {
+        "id": "tool_discovery_agent",
+        "type": "Agent",
+        "label": "Tool Discovery Agent",
+        "nodeCategory": "agent",
+        "agent_id": "698a4f1bf9142485597e0b64"
+      },
+      {
+        "id": "usage_analytics_agent",
+        "type": "Agent",
+        "label": "Usage Analytics Agent",
+        "nodeCategory": "agent",
+        "agent_id": "698a4f40a8f9f9b852ec7a74"
+      },
+      {
+        "id": "release_testing_agent",
+        "type": "Agent",
+        "label": "Release Testing Agent",
+        "nodeCategory": "agent",
+        "agent_id": "698a4f688b5fe1e27d2e9579"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Response Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "manager_agent"
+      },
+      {
+        "source": "manager_agent",
+        "target": "tool_discovery_agent"
+      },
+      {
+        "source": "manager_agent",
+        "target": "usage_analytics_agent"
+      },
+      {
+        "source": "manager_agent",
+        "target": "release_testing_agent"
+      },
+      {
+        "source": "tool_discovery_agent",
+        "target": "output_node"
+      },
+      {
+        "source": "usage_analytics_agent",
+        "target": "output_node"
+      },
+      {
+        "source": "release_testing_agent",
+        "target": "output_node"
+      }
+    ]
+  }
+}

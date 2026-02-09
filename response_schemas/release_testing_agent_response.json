@@ -1,0 +1,219 @@
+{
+  "agent_name": "Release Testing Agent",
+  "agent_id": "698a4f688b5fe1e27d2e9579",
+  "agent_purpose": "Proposes intelligent test plans based on release scope",
+  "description": "Returns a release test plan with summary, release metadata (scope, test count, effort, risk level, automation opportunities), and an array of test items each containing test name, category, priority, description, estimated time, prerequisites, and rationale.",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "summary": "string",
+      "data": {
+        "release_scope": "string",
+        "total_tests_proposed": "number",
+        "estimated_effort": "string",
+        "risk_level": "string",
+        "automation_opportunities": "string"
+      },
+      "items": [
+        {
+          "test_name": "string",
+          "category": "string",
+          "priority": "string",
+          "description": "string",
+          "estimated_time": "string",
+          "prerequisites": "string",
+          "rationale": "string"
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "summary": "This is a sample test plan for an internal tooling ecosystem platform release, covering core functionalities, integrations, regression risks, and performance. The plan prioritizes critical areas and highlights automation opportunities to ensure robust and efficient testing.",
+      "data": {
+        "release_scope": "Sample release introducing a new user permissions feature in Admin Console, updating API endpoints for audit logging, and fixing bugs in the Data Export tool.",
+        "total_tests_proposed": 8,
+        "estimated_effort": "2-3 days for a 2-person QA team",
+        "risk_level": "Medium",
+        "automation_opportunities": "Smoke tests for permission changes, API endpoint validation, regression test suites"
+      },
+      "items": [
+        {
+          "test_name": "Admin Console Permission Smoke Test",
+          "category": "Smoke",
+          "priority": "Critical",
+          "description": "Verify that admins can access and toggle new user permissions without UI or backend errors.",
+          "estimated_time": "30 minutes",
+          "prerequisites": "Access to Admin Console, test account with admin rights",
+          "rationale": "Ensures the core new feature is operational before deeper testing."
+        },
+        {
+          "test_name": "API Audit Log Endpoint Validation",
+          "category": "Smoke",
+          "priority": "High",
+          "description": "Validate that newly updated API endpoints for audit logging respond correctly and log actions as expected.",
+          "estimated_time": "45 minutes",
+          "prerequisites": "API credentials, logging monitoring enabled",
+          "rationale": "Confirms the API changes are not breaking basic functionality and logs are being recorded."
+        },
+        {
+          "test_name": "Permission Change Integration Test",
+          "category": "Integration",
+          "priority": "High",
+          "description": "Test that permission updates propagate to third-party user management tools and reflect in user sessions.",
+          "estimated_time": "1 hour",
+          "prerequisites": "Configured third-party integrations, valid test users",
+          "rationale": "Critical for broader ecosystem compatibility and compliance."
+        },
+        {
+          "test_name": "Data Export Tool Regression Test",
+          "category": "Regression",
+          "priority": "Medium",
+          "description": "Run previous known issue scenarios on Data Export tool to confirm bug fixes and ensure export workflows remain stable.",
+          "estimated_time": "1 hour",
+          "prerequisites": "Sample datasets, access to Data Export tool",
+          "rationale": "Ensures that new changes did not reintroduce or overlook data export issues."
+        },
+        {
+          "test_name": "Cross-Module Permission Enforcement Test",
+          "category": "Integration",
+          "priority": "High",
+          "description": "Check that permission restrictions are respected across all connected modules (e.g., Reporting, Dashboard).",
+          "estimated_time": "1 hour",
+          "prerequisites": "Multiple modules enabled, various permission profiles",
+          "rationale": "Mitigates risks of privilege escalation or security gaps."
+        },
+        {
+          "test_name": "Full Regression Suite - User Management",
+          "category": "Regression",
+          "priority": "Medium",
+          "description": "Execute existing automated regression for all user management operations (add, remove, update).",
+          "estimated_time": "1.5 hours",
+          "prerequisites": "Access to automation environment",
+          "rationale": "Guards against unintended impacts on existing user operations."
+        },
+        {
+          "test_name": "Audit Logging Performance Under Load",
+          "category": "Performance",
+          "priority": "Medium",
+          "description": "Assess API and system behavior under load conditions for audit logging (simulated concurrent actions).",
+          "estimated_time": "2 hours",
+          "prerequisites": "Load testing tools, simulated user scripts",
+          "rationale": "Validates audit system scalability and robustness."
+        },
+        {
+          "test_name": "End-to-End User Permission Workflow",
+          "category": "Smoke",
+          "priority": "Critical",
+          "description": "Complete a full-cycle permission creation, assignment, and access verification flow as an admin and user.",
+          "estimated_time": "45 minutes",
+          "prerequisites": "Fresh test environment, test users",
+          "rationale": "Ensures that the entire user permission system works as intended from start to finish."
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "Release Testing Agent",
+      "timestamp": "2024-06-07T12:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-09T21:26:36.857198",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "summary": "This is a sample test plan for an internal tooling ecosystem platform release, covering core functionalities, integrations, regression risks, and performance. The plan prioritizes critical areas and highlights automation opportunities to ensure robust and efficient testing.",
+      "data": {
+        "release_scope": "Sample release introducing a new user permissions feature in Admin Console, updating API endpoints for audit logging, and fixing bugs in the Data Export tool.",
+        "total_tests_proposed": 8,
+        "estimated_effort": "2-3 days for a 2-person QA team",
+        "risk_level": "Medium",
+        "automation_opportunities": "Smoke tests for permission changes, API endpoint validation, regression test suites"
+      },
+      "items": [
+        {
+          "test_name": "Admin Console Permission Smoke Test",
+          "category": "Smoke",
+          "priority": "Critical",
+          "description": "Verify that admins can access and toggle new user permissions without UI or backend errors.",
+          "estimated_time": "30 minutes",
+          "prerequisites": "Access to Admin Console, test account with admin rights",
+          "rationale": "Ensures the core new feature is operational before deeper testing."
+        },
+        {
+          "test_name": "API Audit Log Endpoint Validation",
+          "category": "Smoke",
+          "priority": "High",
+          "description": "Validate that newly updated API endpoints for audit logging respond correctly and log actions as expected.",
+          "estimated_time": "45 minutes",
+          "prerequisites": "API credentials, logging monitoring enabled",
+          "rationale": "Confirms the API changes are not breaking basic functionality and logs are being recorded."
+        },
+        {
+          "test_name": "Permission Change Integration Test",
+          "category": "Integration",
+          "priority": "High",
+          "description": "Test that permission updates propagate to third-party user management tools and reflect in user sessions.",
+          "estimated_time": "1 hour",
+          "prerequisites": "Configured third-party integrations, valid test users",
+          "rationale": "Critical for broader ecosystem compatibility and compliance."
+        },
+        {
+          "test_name": "Data Export Tool Regression Test",
+          "category": "Regression",
+          "priority": "Medium",
+          "description": "Run previous known issue scenarios on Data Export tool to confirm bug fixes and ensure export workflows remain stable.",
+          "estimated_time": "1 hour",
+          "prerequisites": "Sample datasets, access to Data Export tool",
+          "rationale": "Ensures that new changes did not reintroduce or overlook data export issues."
+        },
+        {
+          "test_name": "Cross-Module Permission Enforcement Test",
+          "category": "Integration",
+          "priority": "High",
+          "description": "Check that permission restrictions are respected across all connected modules (e.g., Reporting, Dashboard).",
+          "estimated_time": "1 hour",
+          "prerequisites": "Multiple modules enabled, various permission profiles",
+          "rationale": "Mitigates risks of privilege escalation or security gaps."
+        },
+        {
+          "test_name": "Full Regression Suite - User Management",
+          "category": "Regression",
+          "priority": "Medium",
+          "description": "Execute existing automated regression for all user management operations (add, remove, update).",
+          "estimated_time": "1.5 hours",
+          "prerequisites": "Access to automation environment",
+          "rationale": "Guards against unintended impacts on existing user operations."
+        },
+        {
+          "test_name": "Audit Logging Performance Under Load",
+          "category": "Performance",
+          "priority": "Medium",
+          "description": "Assess API and system behavior under load conditions for audit logging (simulated concurrent actions).",
+          "estimated_time": "2 hours",
+          "prerequisites": "Load testing tools, simulated user scripts",
+          "rationale": "Validates audit system scalability and robustness."
+        },
+        {
+          "test_name": "End-to-End User Permission Workflow",
+          "category": "Smoke",
+          "priority": "Critical",
+          "description": "Complete a full-cycle permission creation, assignment, and access verification flow as an admin and user.",
+          "estimated_time": "45 minutes",
+          "prerequisites": "Fresh test environment, test users",
+          "rationale": "Ensures that the entire user permission system works as intended from start to finish."
+        }
+      ]
+    },
+    "metadata": {
+      "agent_name": "Release Testing Agent",
+      "timestamp": "2024-06-07T12:00:00Z"
+    }
+  }
+}

@@ -1,13 +1,10 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
 import './globals.css'
 import { IframeLoggerInit } from '@/components/IframeLoggerInit'
 
-const inter = Inter({ subsets: ['latin'] })
-
 export const metadata: Metadata = {
-  title: 'Next.js App',
-  description: 'Built with Next.js, React, and Tailwind CSS',
+  title: 'Internal Tooling Ecosystem',
+  description: 'Internal Tooling Ecosystem Platform - Manage, discover, and release tools',
 }
 
 export default function RootLayout({
@@ -16,8 +13,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    <html lang="en" className="dark">
+      <body style={{ fontFamily: '"Roboto Condensed", "Arial Narrow", system-ui, -apple-system, sans-serif', fontWeight: 400, letterSpacing: '0em', lineHeight: 1.3 }}>
         <IframeLoggerInit />
         {children}
       </body>
